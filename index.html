@@ -55,19 +55,25 @@ nav ul a:hover{color:#fff}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--mu)}
 .pills span{border:1px solid var(--line);border-radius:999px;padding:6px 14px}
-.stage{position:relative;min-height:640px}
-.stage .main{width:48%;margin:0 auto;position:relative;z-index:2}
-.stage .ph{display:block;border-width:5px;border-radius:28px;aspect-ratio:390/844}
-.stage .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
-.stage figcaption,.stage .cap{display:block;text-align:center;color:var(--mu);font-size:13px;margin-top:10px;font-weight:600}
-.tabs{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
-.tabs button{font:inherit;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mu);font-weight:700;cursor:pointer}
+.stage{container-type:inline-size;position:relative;width:100%}
+.tabs{display:flex;gap:6px;justify-content:center;margin-bottom:14px}
+.tabs button{font:inherit;font-size:13px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mu);font-weight:700;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.tabs button:hover{color:#fff;border-color:var(--p)}
 .tabs button.on{background:linear-gradient(135deg,#a855f7,#d946ef);color:#fff;border-color:transparent}
-.tabs button:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
-.float{position:absolute;width:34%;z-index:3;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
-.float.a{left:2%;top:70px;transform:rotate(-8deg)}
-.float.b{right:2%;bottom:20px;transform:rotate(8deg)}
-.float .ph{box-shadow:0 0 28px #a855f766,0 16px 30px #000}
+.tabs button:focus-visible,.phn:focus-visible{outline:2px solid var(--p2);outline-offset:3px}
+.deck{--cw:48cqw;--dx:30cqw;--sc:.76;position:relative;height:calc(var(--cw)*2.2)}
+.phn{position:absolute;left:50%;top:0;width:var(--cw);padding:0;border:0;background:none;color:inherit;font:inherit;display:block;transform-origin:50% 55%;transition:transform .65s cubic-bezier(.22,.8,.24,1),filter .65s ease;will-change:transform;-webkit-tap-highlight-color:transparent}
+.phn .ph{display:block;border-width:5px;border-radius:28px;aspect-ratio:390/844;box-shadow:0 0 36px #a855f755,0 18px 40px #000}
+.phn .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phn.pos-c{z-index:3;transform:translateX(-50%) scale(1);filter:none;cursor:default}
+.phn.pos-l{z-index:1;transform:translateX(calc(-50% - var(--dx))) translateY(calc(var(--cw)*.1)) scale(var(--sc)) rotate(-5deg);filter:brightness(.5) saturate(.8);cursor:pointer}
+.phn.pos-r{z-index:1;transform:translateX(calc(-50% + var(--dx))) translateY(calc(var(--cw)*.1)) scale(var(--sc)) rotate(5deg);filter:brightness(.5) saturate(.8);cursor:pointer}
+.phn.pos-l:hover,.phn.pos-r:hover{filter:brightness(.72) saturate(.9)}
+.deckcap{text-align:center;color:var(--mu);font-size:14px;font-weight:600;margin-top:6px;min-height:22px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .phn,.tabs button{transition:none}
+}
 .ph{border-radius:30px;border:6px solid #1c1530;overflow:hidden;background:#000;box-shadow:0 0 40px #a855f755,0 20px 50px #000}
 .ph img{width:100%;display:block}
 .strip{border-block:1px solid var(--line);background:#0b0713;padding:16px 0}
@@ -84,6 +90,10 @@ h2 em{font-style:normal;color:var(--p2)}
 .card h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--p2);margin:14px 0 6px}
 .card h4{font-size:20px;margin-bottom:8px;line-height:1.25}
 .card p{color:#b9b2c9;font-size:15px}
+.card.feat{padding:0;display:flex;flex-direction:column}
+.feat .fimg{width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;object-position:top;background:#000;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.feat .fb{padding:6px 24px 26px;margin-top:-6px;position:relative}
+.feat .n{font-size:40px}
 
 /* Her / Him — layout from concept 3, dark/purple restyle */
 .who{background:var(--soft)}
@@ -153,13 +163,9 @@ footer p+p{margin-top:8px}
   .hero h1{font-size:clamp(30px,8.4vw,52px)}
   .hero p.lead{font-size:16px;margin-bottom:18px}
   .pills{margin-top:14px}
-  .stage{min-height:420px;margin:6px auto 0;max-width:560px;width:100%}
-  .stage .main{width:42%}
-  .float{width:32%}
-  .float.a{top:40px}
-  .float.b{bottom:10px}
-  .tabs button{font-size:11px;padding:5px 9px}
-  .stage figcaption,.stage .cap{display:block;font-size:11px;margin-top:6px}
+  .stage{margin:6px auto 0;max-width:560px}
+  .deck{--cw:46cqw;--dx:28cqw;--sc:.76}
+  .tabs button{font-size:12px;padding:6px 12px}
   .grid{grid-template-columns:1fr 1fr}
   .phones{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
@@ -172,6 +178,7 @@ footer p+p{margin-top:8px}
 }
 @media(max-width:560px){
   .grid,.steps,.two{grid-template-columns:1fr}
+  .feat .fimg{aspect-ratio:4/3}
   .phones{gap:12px}
   .wrap{padding:0 18px}
   .btn{padding:13px 20px}
@@ -188,7 +195,6 @@ footer p+p{margin-top:8px}
   .pair{gap:10px}
   .pair .ph{width:48%}
   .pair .ph:nth-child(2){margin-top:24px}
-  .stage{min-height:380px}
   .hero h1{font-size:clamp(28px,8.2vw,40px)}
 }
 </style>
@@ -220,23 +226,17 @@ footer p+p{margin-top:8px}
       <div class="pills"><span>Workout generator</span><span>Diet generator</span><span>Habit tracking</span><span>Her</span></div>
     </div>
     <div class="stage" id="stage">
-      <button type="button" class="float a" data-slot="a" aria-label="Show Diet generator">
-        <span class="ph"><img src="assets/phone-diet.png" alt="Diet generator screen in AT Fitness"></span>
-        <span class="cap">Diet generator</span>
-      </button>
-      <div class="main">
-        <div class="tabs" role="group" aria-label="App screens">
-          <button type="button" class="on" data-k="w">Workout</button><button type="button" data-k="d">Diet</button><button type="button" data-k="h">Her</button>
-        </div>
-        <figure>
-          <div class="ph"><img id="mainimg" src="assets/phone-workout.png" alt="Workout generator screen in AT Fitness: Create your training plan"></div>
-          <figcaption id="maincap">Workout generator</figcaption>
-        </figure>
+      <div class="tabs" role="tablist" aria-label="App screens">
+        <button type="button" role="tab" class="on" id="tab-w" data-k="w" aria-selected="true">Workout</button>
+        <button type="button" role="tab" id="tab-d" data-k="d" aria-selected="false" tabindex="-1">Diet</button>
+        <button type="button" role="tab" id="tab-h" data-k="h" aria-selected="false" tabindex="-1">Her</button>
       </div>
-      <button type="button" class="float b" data-slot="b" aria-label="Show Her mode">
-        <span class="ph"><img src="assets/phone-her.png" alt="Her mode screen in AT Fitness"></span>
-        <span class="cap">Her</span>
-      </button>
+      <div class="deck" id="deck">
+        <button type="button" class="phn pos-l" data-k="d" aria-label="Show the Diet generator"><span class="ph"><img src="assets/phone-diet.png" alt="Diet generator screen in AT Fitness"></span></button>
+        <button type="button" class="phn pos-c" data-k="w" aria-label="Workout generator, shown"><span class="ph"><img src="assets/phone-workout.png" alt="Workout generator screen in AT Fitness: Create your training plan"></span></button>
+        <button type="button" class="phn pos-r" data-k="h" aria-label="Show Her mode"><span class="ph"><img src="assets/phone-her.png" alt="Her mode screen in AT Fitness"></span></button>
+      </div>
+      <p class="deckcap" id="deckcap" aria-live="polite">Workout generator</p>
     </div>
   </div>
 </header>
@@ -257,41 +257,86 @@ footer p+p{margin-top:8px}
     <h2 class="an">Everything you <em>train for</em></h2>
     <p class="sub">One place for the work in the gym and the food on your plate.</p>
     <div class="grid">
-      <div class="card">
-        <div class="n an">01</div>
-        <h3>Training and habits</h3>
-        <h4>Workouts, programs and daily habits</h4>
-        <p>Build a plan for strength, muscle, running or general fitness. Log sets, use the rest timer and track PRs. Set daily habits with targets and keep your streaks.</p>
+      <div class="card feat">
+        <img class="fimg" src="assets/feat-training.webp" width="600" height="584" loading="lazy" alt="Workout routines in AT Fitness: a Push Day with five exercises and a button to open the workout">
+        <div class="fb">
+          <div class="n an">01</div>
+          <h3>Training</h3>
+          <h4>Workouts and programs</h4>
+          <p>Build a plan for strength, muscle, running or general fitness. Log sets, use the rest timer and track PRs.</p>
+        </div>
       </div>
-      <div class="card">
-        <div class="n an">02</div>
-        <h3>Diet</h3>
-        <h4>Meal plans that fit your numbers</h4>
-        <p>Set calories and macros, generate a day of meals with realistic portions, swap any meal, and turn the plan into a shopping list.</p>
+      <div class="card feat">
+        <img class="fimg" src="assets/feat-habits.webp" width="600" height="584" loading="lazy" alt="Daily habits in AT Fitness: water, steps and sleep logged against targets">
+        <div class="fb">
+          <div class="n an">02</div>
+          <h3>Habits</h3>
+          <h4>Daily habits with targets</h4>
+          <p>Track water, steps, sleep and your own habits against daily targets, and keep your streaks going.</p>
+        </div>
       </div>
-      <div class="card">
-        <div class="n an">03</div>
-        <h3>Scanner</h3>
-        <h4>Scan a barcode, see the facts</h4>
-        <p>Irish and UK product data is built in, with live lookup for the rest. Traffic lights, Nutri-Score, and IBS and PCOS tags on products.</p>
+      <div class="card feat">
+        <img class="fimg" src="assets/feat-diet.webp" width="600" height="584" loading="lazy" alt="Diet in AT Fitness: calories and macros for the day and meals to tick off">
+        <div class="fb">
+          <div class="n an">03</div>
+          <h3>Diet</h3>
+          <h4>Meal plans that fit your numbers</h4>
+          <p>Set calories and macros, generate a day of meals with realistic portions, swap any meal, and tick meals off as you eat.</p>
+        </div>
       </div>
-      <div class="card">
-        <div class="n an">04</div>
-        <h3>Her</h3>
-        <h4>Cycle-aware, at every stage</h4>
-        <p>Cycle, pregnancy, postpartum, perimenopause and menopause modes, a symptom library, and optional cycle-aware training tweaks you approve.</p>
+      <div class="card feat">
+        <img class="fimg" src="assets/feat-shopping.webp" width="600" height="584" loading="lazy" alt="Shopping list in AT Fitness: pick a diet, days and people, then copy or share the list">
+        <div class="fb">
+          <div class="n an">04</div>
+          <h3>Shopping list</h3>
+          <h4>Groceries for your diet</h4>
+          <p>Turn a saved diet into a shopping list for the days and people you choose. Tick items off, then copy or share the list.</p>
+        </div>
       </div>
-      <div class="card">
-        <div class="n an">05</div>
-        <h3>Gut and PCOS</h3>
-        <h4>Aware of how you eat and feel</h4>
-        <p>A low-FODMAP-style diet creator, symptom and stool log, trigger finder, and a printable summary for your GP. It supports you. It does not replace medical advice.</p>
+      <div class="card feat">
+        <img class="fimg" src="assets/feat-scanner.webp" width="600" height="584" loading="lazy" alt="Scanner result in AT Fitness: Good choice, Nutri-Score A, with IBS and PCOS tags and traffic lights">
+        <div class="fb">
+          <div class="n an">05</div>
+          <h3>Scanner</h3>
+          <h4>Scan a barcode, see the facts</h4>
+          <p>Irish and UK product data is built in, with live lookup for the rest. Traffic lights, Nutri-Score, and IBS and PCOS tags on products.</p>
+        </div>
       </div>
-      <div class="card">
-        <div class="n an">06</div>
-        <h3>Community</h3>
-        <h4>Train alongside other people</h4>
-        <p>A feed, follows and direct messages, with report and block tools built in.</p>
+      <div class="card feat">
+        <img class="fimg" src="assets/feat-her.webp" width="600" height="584" loading="lazy" alt="Her mode in AT Fitness: cycle phase and day of the cycle, with modes for each life stage">
+        <div class="fb">
+          <div class="n an">06</div>
+          <h3>Her</h3>
+          <h4>Cycle-aware, at every stage</h4>
+          <p>Cycle, pregnancy, postpartum, perimenopause and menopause modes, a symptom library, and optional cycle-aware training tweaks you approve.</p>
+        </div>
+      </div>
+      <div class="card feat">
+        <img class="fimg" src="assets/feat-gut.webp" width="600" height="584" loading="lazy" alt="Gut tracker in AT Fitness: log pain and bloating, add a poo, or flag a flare day">
+        <div class="fb">
+          <div class="n an">07</div>
+          <h3>Gut and PCOS</h3>
+          <h4>Aware of how you eat and feel</h4>
+          <p>A low-FODMAP-style diet creator, symptom and stool log, trigger finder, and a printable summary for your GP. It supports you. It does not replace medical advice.</p>
+        </div>
+      </div>
+      <div class="card feat">
+        <img class="fimg" src="assets/feat-reports.webp" width="600" height="584" loading="lazy" alt="Report in AT Fitness: pick a date range, save or share a PDF, and see the daily score chart">
+        <div class="fb">
+          <div class="n an">08</div>
+          <h3>Reports</h3>
+          <h4>One report, any dates</h4>
+          <p>Create a report out of everything you log: training, diet, habits, cardio and check-ins. Adjust it by dates (this week, last week, last 4 weeks or a custom range) and save or share it as a PDF.</p>
+        </div>
+      </div>
+      <div class="card feat">
+        <img class="fimg" src="assets/feat-community.webp" width="600" height="584" loading="lazy" alt="Community in AT Fitness: share meals, workouts and progress with other users">
+        <div class="fb">
+          <div class="n an">09</div>
+          <h3>Community</h3>
+          <h4>Train alongside other people</h4>
+          <p>A feed, follows and direct messages, with report and block tools built in.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -432,7 +477,7 @@ footer p+p{margin-top:8px}
       <div class="card hl">
         <h3>Members</h3>
         <div class="big an">Free to start</div>
-        <p>Training, diet plans, habit tracking, scanner, Her mode and Community.</p>
+        <p>Training, diet plans, habit tracking, shopping lists, scanner, reports, Her mode and Community.</p>
       </div>
       <div class="card">
         <h3>Trainers</h3>
@@ -462,27 +507,36 @@ footer p+p{margin-top:8px}
 </footer>
 <script>
 (function(){
-  var S={w:{img:'assets/phone-workout.png',cap:'Workout generator',alt:'Workout generator screen in AT Fitness: Create your training plan'},
-         d:{img:'assets/phone-diet.png',cap:'Diet generator',alt:'Diet generator screen in AT Fitness'},
-         h:{img:'assets/phone-her.png',cap:'Her',alt:'Her mode screen in AT Fitness'}};
+  var N={w:'Workout generator',d:'Diet generator',h:'Her'};
+  var pos={w:'c',d:'l',h:'r'};
   var order=['w','d','h'];
-  var main=document.getElementById('mainimg'),cap=document.getElementById('maincap');
-  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
-  var fl={a:document.querySelector('.float.a'),b:document.querySelector('.float.b')};
-  function show(k){
-    var o=order.filter(function(x){return x!==k});
-    main.src=S[k].img;main.alt=S[k].alt;cap.textContent=S[k].cap;
-    tabs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-k')===k)});
-    [['a',o[0]],['b',o[1]]].forEach(function(p){
-      var el=fl[p[0]];el.setAttribute('data-k',p[1]);
-      el.querySelector('img').src=S[p[1]].img;el.querySelector('img').alt=S[p[1]].alt;
-      el.querySelector('.cap').textContent=S[p[1]].cap;
-      el.setAttribute('aria-label','Show '+S[p[1]].cap);
+  var ph={};[].forEach.call(document.querySelectorAll('.phn'),function(b){ph[b.getAttribute('data-k')]=b});
+  var tabs={};[].forEach.call(document.querySelectorAll('.tabs button'),function(b){tabs[b.getAttribute('data-k')]=b});
+  var cap=document.getElementById('deckcap');
+  function paint(){
+    order.forEach(function(k){
+      var b=ph[k],c=pos[k]==='c';
+      b.className='phn pos-'+pos[k];
+      b.setAttribute('aria-label',c?N[k]+', shown':'Show '+(k==='h'?'Her mode':'the '+N[k]));
+      b.tabIndex=c?-1:0;
+      tabs[k].classList.toggle('on',c);tabs[k].setAttribute('aria-selected',c?'true':'false');tabs[k].tabIndex=c?0:-1;
+      if(c)cap.textContent=N[k];
     });
   }
-  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-k'))})});
-  [fl.a,fl.b].forEach(function(el){el.addEventListener('click',function(){show(el.getAttribute('data-k'))})});
-  fl.a.setAttribute('data-k','d');fl.b.setAttribute('data-k','h');
+  function select(k){
+    if(pos[k]==='c')return;
+    var prev=order.filter(function(x){return pos[x]==='c'})[0];
+    pos[prev]=pos[k];pos[k]='c';paint();
+  }
+  order.forEach(function(k){
+    ph[k].addEventListener('click',function(){select(k)});
+    tabs[k].addEventListener('click',function(){select(k)});
+    tabs[k].addEventListener('keydown',function(e){
+      var i=order.indexOf(k),n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;
+      if(n===null)return;e.preventDefault();var nk=order[(n+3)%3];select(nk);tabs[nk].focus();
+    });
+  });
+  paint();
 })();
 </script>
 </body>
