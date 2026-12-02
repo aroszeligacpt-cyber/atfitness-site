@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050308">
+<title>AT Fitness: training, meal planning, habit tracking and women's health</title>
+<meta name="description" content="One app for your training, meal planning, habit tracking and women's health. Generate workouts and diets, track daily habits and use Her mode. Free to start, no download needed.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AT Fitness">
+<meta property="og:title" content="AT Fitness: training, meal planning, habit tracking and women's health">
+<meta property="og:description" content="Generate workouts and diets, track daily habits and use Her mode. Free to start, no download needed.">
+<meta property="og:url" content="https://atfitnessapp.com/">
+<meta property="og:image" content="https://atfitnessapp.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AT Fitness app: workout generator, diet generator and Her mode on a dark purple background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AT Fitness: training, meal planning, habit tracking and women's health">
+<meta name="twitter:description" content="Generate workouts and diets, track daily habits and use Her mode. Free to start, no download needed.">
+<meta name="twitter:image" content="https://atfitnessapp.com/assets/og-image.png">
+<style>
+@font-face{font-family:AT;src:url(assets/Anton-Regular.ttf);font-display:swap}
+@font-face{font-family:ATI;src:url(assets/Inter.ttf);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:inherit}
+:root{
+  --bg:#050308;--p:#a855f7;--p2:#b968ff;--m:#d946ef;
+  --t:#f3eefc;--mu:#9a94ad;--card:#0f0a1a;--line:#2a1f3f;
+  --soft:#0a0610;
+}
+body{background:var(--bg);color:var(--t);font-family:ATI,Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+.an{font-family:AT,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.01em;line-height:1.02}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(5,3,8,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px}
+.brand img{width:38px;height:38px;border-radius:9px;box-shadow:0 0 18px #a855f77a}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--mu)}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#a855f7,#d946ef);color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px;box-shadow:0 0 28px #a855f77a;font-size:15px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.btn.s{padding:10px 18px;font-size:13px}
+.btn.g{background:none;box-shadow:none;border:1.5px solid var(--p);color:var(--p2)}
+.hero{min-height:calc(100vh - 68px);display:flex;align-items:center;padding:28px 0 36px;background:radial-gradient(55% 55% at 70% 30%,#3b1a6b66,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,4.1vw,60px);margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--p2);text-shadow:0 0 30px #a855f7aa}
+.hero p.lead{font-size:18px;color:#cfc8de;max-width:520px;margin:0 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--mu)}
+.pills span{border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.stage{position:relative;min-height:640px}
+.stage .main{width:48%;margin:0 auto;position:relative;z-index:2}
+.stage .ph{display:block;border-width:5px;border-radius:28px;aspect-ratio:390/844}
+.stage .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.stage figcaption,.stage .cap{display:block;text-align:center;color:var(--mu);font-size:13px;margin-top:10px;font-weight:600}
+.tabs{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.tabs button{font:inherit;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mu);font-weight:700;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,#a855f7,#d946ef);color:#fff;border-color:transparent}
+.tabs button:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.float{position:absolute;width:34%;z-index:3;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.float.a{left:2%;top:70px;transform:rotate(-8deg)}
+.float.b{right:2%;bottom:20px;transform:rotate(8deg)}
+.float .ph{box-shadow:0 0 28px #a855f766,0 16px 30px #000}
+.ph{border-radius:30px;border:6px solid #1c1530;overflow:hidden;background:#000;box-shadow:0 0 40px #a855f755,0 20px 50px #000}
+.ph img{width:100%;display:block}
+.strip{border-block:1px solid var(--line);background:#0b0713;padding:16px 0}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:center;font-size:22px;color:var(--p2)}
+section{padding:88px 0}
+h2{font-size:clamp(38px,5.6vw,68px);margin-bottom:12px}
+h2 em{font-style:normal;color:var(--p2)}
+.sub{color:var(--mu);max-width:620px;font-size:17px;margin-bottom:44px}
+.center{text-align:center}
+.center .sub{margin-left:auto;margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;overflow:hidden}
+.card .n{font-size:54px;color:transparent;-webkit-text-stroke:1.5px #a855f799;line-height:1}
+.card h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--p2);margin:14px 0 6px}
+.card h4{font-size:20px;margin-bottom:8px;line-height:1.25}
+.card p{color:#b9b2c9;font-size:15px}
+
+/* Her / Him — layout from concept 3, dark/purple restyle */
+.who{background:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:36px 32px}
+.pan.her{border-color:#d946ef55;box-shadow:0 0 40px #d946ef14}
+.pan.him{border-color:#a855f755;box-shadow:0 0 40px #a855f714}
+.pan .em{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--p2);font-weight:700}
+.pan h3{font-size:clamp(36px,5vw,56px);margin:8px 0 10px}
+.pan.her h3{color:var(--m)}
+.pan > p{color:#cfc8de;margin-bottom:18px;font-size:16px}
+.pan ul{list-style:none}
+.pan li{padding:8px 0 8px 28px;position:relative;color:#d6cfe6;font-size:15.5px;border-bottom:1px solid var(--line)}
+.pan li:last-child{border-bottom:0}
+.pan li:before{content:"";position:absolute;left:0;top:16px;width:10px;height:10px;border-radius:50%;background:var(--p);box-shadow:0 0 10px var(--p)}
+.pan.her li:before{background:var(--m);box-shadow:0 0 10px var(--m)}
+
+.show{background:var(--bg)}
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:start}
+.phones figure figcaption{text-align:center;color:var(--mu);font-size:13px;margin-top:12px}
+
+/* Evidence — content from concept 4, dark/purple restyle */
+.evsec{background:var(--soft)}
+.ev{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.ev ul{list-style:none;margin-top:8px}
+.ev li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);color:#d6cfe6;font-size:15.5px}
+.ev li:last-child{border-bottom:0}
+.ev li .tick{flex:none;width:24px;height:24px;border-radius:50%;background:#2a1248;color:var(--p2);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:2px;box-shadow:0 0 12px #a855f744}
+.pair{display:flex;gap:18px;justify-content:center;align-items:flex-start}
+.pair .ph{width:46%;max-width:250px}
+.pair .ph:nth-child(2){margin-top:48px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step .num{font-size:96px;color:var(--p);text-shadow:0 0 30px #a855f788;line-height:1}
+.step h4{font-size:19px;margin:6px 0}
+.step p{color:#b9b2c9;font-size:15px}
+
+/* Trainers — cleaner two-column from concept 2, dark/purple restyle */
+.train{background:var(--soft)}
+.tr{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--p2);font-weight:700;margin-bottom:10px}
+.tr ul{list-style:none;margin:22px 0}
+.tr li{display:flex;gap:12px;padding:10px 0;color:#d6cfe6;font-size:15.5px;border-bottom:1px solid var(--line)}
+.tr li:last-child{border-bottom:0}
+.tr li .tick{flex:none;width:24px;height:24px;border-radius:50%;background:#2a1248;color:var(--p2);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:2px;box-shadow:0 0 12px #a855f744}
+.soon{display:inline-block;font-size:13px;color:var(--p2);border:1px dashed var(--p);border-radius:10px;padding:8px 12px;margin-bottom:22px}
+.tbox{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:0 30px 60px -20px #a855f755;position:relative}
+.tbox .in{border-radius:16px;background:#000;overflow:hidden}
+.tbox .lab{position:absolute;top:-12px;left:20px;background:linear-gradient(135deg,#a855f7,#d946ef);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.02em}
+
+.price{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:880px}
+.price .card{padding:32px}
+.price .big{font-size:44px;color:#fff;margin:6px 0 10px}
+.price .card.hl{border-color:var(--p);box-shadow:0 0 40px #a855f733}
+.fin{text-align:center;padding:100px 0}
+.fin h2{font-size:clamp(44px,8vw,104px)}
+.fin .btn{margin-top:8px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mu);font-size:13.5px}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:20px}
+footer p+p{margin-top:8px}
+
+@media(max-width:900px){
+  nav ul{display:none}
+  .hero .wrap,.tr,.ev,.two{grid-template-columns:1fr}
+  .hero .wrap{gap:14px}
+  .hero{min-height:0;align-items:flex-start;padding:22px 0 24px}
+  .hero h1{font-size:clamp(30px,8.4vw,52px)}
+  .hero p.lead{font-size:16px;margin-bottom:18px}
+  .pills{margin-top:14px}
+  .stage{min-height:420px;margin:6px auto 0;max-width:560px;width:100%}
+  .stage .main{width:42%}
+  .float{width:32%}
+  .float.a{top:40px}
+  .float.b{bottom:10px}
+  .tabs button{font-size:11px;padding:5px 9px}
+  .stage figcaption,.stage .cap{display:block;font-size:11px;margin-top:6px}
+  .grid{grid-template-columns:1fr 1fr}
+  .phones{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .price,footer .wrap{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .pair{justify-content:flex-start}
+  .pair .ph:nth-child(2){margin-top:28px}
+  .ev{gap:36px}
+  .tr{gap:36px}
+}
+@media(max-width:560px){
+  .grid,.steps,.two{grid-template-columns:1fr}
+  .phones{gap:12px}
+  .wrap{padding:0 18px}
+  .btn{padding:13px 20px}
+  .btn.s{padding:9px 14px;font-size:12.5px}
+  .brand span{font-size:19px}
+  .hero p.lead{font-size:16px}
+  .hero .ctas{flex-wrap:nowrap;gap:8px}
+  .hero .ctas .btn{padding:12px 14px;font-size:12.5px;letter-spacing:.02em;flex:1 1 auto}
+  .pills{display:none}
+  .strip .wrap{font-size:17px;gap:4px 18px}
+  .step .num{font-size:72px}
+  .pan{padding:26px 22px}
+  .price .big{font-size:36px}
+  .pair{gap:10px}
+  .pair .ph{width:48%}
+  .pair .ph:nth-child(2){margin-top:24px}
+  .stage{min-height:380px}
+  .hero h1{font-size:clamp(28px,8.2vw,40px)}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand an" href="#"><img src="assets/logo.png" alt=""><span>AT Fitness</span></a>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#for-you">For you</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a class="btn s" href="https://aroszeligacpt-cyber.github.io/training-tracker/">Open the app</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="an">One app for your training, meal planning, habits tracking and <em>women's health</em></h1>
+      <p class="lead">Generate workouts and meal plans, track your daily habits, and use Her for cycle-aware days. Free to start, no download needed.</p>
+      <div class="ctas">
+        <a class="btn" href="https://aroszeligacpt-cyber.github.io/training-tracker/">Open the app</a>
+        <a class="btn g" href="#features">See what's inside</a>
+      </div>
+      <div class="pills"><span>Workout generator</span><span>Diet generator</span><span>Habit tracking</span><span>Her</span></div>
+    </div>
+    <div class="stage" id="stage">
+      <button type="button" class="float a" data-slot="a" aria-label="Show Diet generator">
+        <span class="ph"><img src="assets/phone-diet.png" alt="Diet generator screen in AT Fitness"></span>
+        <span class="cap">Diet generator</span>
+      </button>
+      <div class="main">
+        <div class="tabs" role="group" aria-label="App screens">
+          <button type="button" class="on" data-k="w">Workout</button><button type="button" data-k="d">Diet</button><button type="button" data-k="h">Her</button>
+        </div>
+        <figure>
+          <div class="ph"><img id="mainimg" src="assets/phone-workout.png" alt="Workout generator screen in AT Fitness: Create your training plan"></div>
+          <figcaption id="maincap">Workout generator</figcaption>
+        </figure>
+      </div>
+      <button type="button" class="float b" data-slot="b" aria-label="Show Her mode">
+        <span class="ph"><img src="assets/phone-her.png" alt="Her mode screen in AT Fitness"></span>
+        <span class="cap">Her</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap an">
+    <span>Training plans</span><span>·</span>
+    <span>Habit tracking</span><span>·</span>
+    <span>Diet generator</span><span>·</span>
+    <span>Macros</span><span>·</span>
+    <span>Food scanner</span><span>·</span>
+    <span>Her mode</span>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2 class="an">Everything you <em>train for</em></h2>
+    <p class="sub">One place for the work in the gym and the food on your plate.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="n an">01</div>
+        <h3>Training and habits</h3>
+        <h4>Workouts, programs and daily habits</h4>
+        <p>Build a plan for strength, muscle, running or general fitness. Log sets, use the rest timer and track PRs. Set daily habits with targets and keep your streaks.</p>
+      </div>
+      <div class="card">
+        <div class="n an">02</div>
+        <h3>Diet</h3>
+        <h4>Meal plans that fit your numbers</h4>
+        <p>Set calories and macros, generate a day of meals with realistic portions, swap any meal, and turn the plan into a shopping list.</p>
+      </div>
+      <div class="card">
+        <div class="n an">03</div>
+        <h3>Scanner</h3>
+        <h4>Scan a barcode, see the facts</h4>
+        <p>Irish and UK product data is built in, with live lookup for the rest. Traffic lights, Nutri-Score, and IBS and PCOS tags on products.</p>
+      </div>
+      <div class="card">
+        <div class="n an">04</div>
+        <h3>Her</h3>
+        <h4>Cycle-aware, at every stage</h4>
+        <p>Cycle, pregnancy, postpartum, perimenopause and menopause modes, a symptom library, and optional cycle-aware training tweaks you approve.</p>
+      </div>
+      <div class="card">
+        <div class="n an">05</div>
+        <h3>Gut and PCOS</h3>
+        <h4>Aware of how you eat and feel</h4>
+        <p>A low-FODMAP-style diet creator, symptom and stool log, trigger finder, and a printable summary for your GP. It supports you. It does not replace medical advice.</p>
+      </div>
+      <div class="card">
+        <div class="n an">06</div>
+        <h3>Community</h3>
+        <h4>Train alongside other people</h4>
+        <p>A feed, follows and direct messages, with report and block tools built in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="who" id="for-you">
+  <div class="wrap">
+    <h2 class="an">Made for <em>women and men</em></h2>
+    <p class="sub">The same app, shaped around how you actually live and train.</p>
+    <div class="two">
+      <div class="pan her">
+        <div class="em">For her</div>
+        <h3 class="an">Her</h3>
+        <p>Tools for the way women's bodies change over time.</p>
+        <ul>
+          <li>Cycle, pregnancy, postpartum, perimenopause and menopause modes</li>
+          <li>A symptom library, plus your own custom symptoms</li>
+          <li>PCOS/PMOS-aware tools and an optional printable GP summary</li>
+          <li>Optional cycle-aware training tweaks that you approve</li>
+        </ul>
+      </div>
+      <div class="pan him">
+        <div class="em">For him</div>
+        <h3 class="an">Him</h3>
+        <p>Training and food built around muscle, strength and a plan.</p>
+        <ul>
+          <li>Programs for strength, muscle, running or general fitness</li>
+          <li>Calorie and macro targets with realistic portions</li>
+          <li>Rest timer, PRs, streaks and a cardio logger</li>
+          <li>A barcode scanner that shows the facts in seconds</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="show" id="in-action">
+  <div class="wrap">
+    <h2 class="an">See it <em>in action</em></h2>
+    <p class="sub">Real screens from the app.</p>
+    <div class="phones">
+      <figure>
+        <div class="ph"><img src="assets/app_train_1.png" alt="Workout routine in AT Fitness"></div>
+        <figcaption>Routines and sets</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="assets/app_train_2.png" alt="Home dashboard in AT Fitness"></div>
+        <figcaption>Daily macros</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="assets/app_shot.png" alt="Meal plan in AT Fitness" style="aspect-ratio:780/1688;object-fit:cover;object-position:top"></div>
+        <figcaption>Meal plan</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="assets/app_her_1.png" alt="PCOS-aware Her mode in AT Fitness"></div>
+        <figcaption>Her: PCOS/PMOS-aware</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="evsec" id="evidence">
+  <div class="wrap ev">
+    <div>
+      <h2 class="an">Show the <em>working</em></h2>
+      <p class="sub">Guidance in AT Fitness points to its sources, so you can check it yourself.</p>
+      <ul>
+        <li><span class="tick">✓</span><span>Guidance cites published research and health bodies such as PubMed, NHS and HSE.</span></li>
+        <li><span class="tick">✓</span><span>Meal plans list protein, carbs, fat and fibre for each meal, plus calories.</span></li>
+        <li><span class="tick">✓</span><span>Cycle-aware training tweaks are optional. You approve every change.</span></li>
+        <li><span class="tick">✓</span><span>Gut and PCOS tools support your own tracking. They don't diagnose or treat.</span></li>
+      </ul>
+    </div>
+    <div class="pair">
+      <div class="ph"><img src="assets/app_shot.png" alt="Meal plan with macros listed for each meal"></div>
+      <div class="ph"><img src="assets/app_her_2.png" alt="PCOS-aware tools with sources in the app"></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="an">How it <em>works</em></h2>
+    <p class="sub">From open to first workout in minutes.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num an">1</div>
+        <h4>Open the app</h4>
+        <p>It runs in your browser. Add it to your home screen and it works like any other app.</p>
+      </div>
+      <div class="step">
+        <div class="num an">2</div>
+        <h4>Set your goal</h4>
+        <p>Pick your training days, equipment, calories and macros. Choose a mode that suits you.</p>
+      </div>
+      <div class="step">
+        <div class="num an">3</div>
+        <h4>Get your plan</h4>
+        <p>Receive workouts and meals built around what you told it.</p>
+      </div>
+      <div class="step">
+        <div class="num an">4</div>
+        <h4>Log and adjust</h4>
+        <p>Tick off sets, meals and daily habits, scan food, swap what doesn't suit. The plan moves with you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="train" id="trainers">
+  <div class="wrap tr">
+    <div>
+      <div class="eyebrow">For trainers</div>
+      <h2 class="an">Coach your clients where they <em>already train</em></h2>
+      <p class="sub" style="margin-bottom:0">Run your coaching from the same app your clients train in.</p>
+      <ul>
+        <li><span class="tick">✓</span><span>A profile with photo, specialties, languages, packages and availability.</span></li>
+        <li><span class="tick">✓</span><span>Qualifications are self-declared and labelled that way. AT Fitness does not verify them.</span></li>
+        <li><span class="tick">✓</span><span>Invite clients with a code and assign them workouts and diets.</span></li>
+        <li><span class="tick">✓</span><span>Clients choose what to share with you, area by area.</span></li>
+        <li><span class="tick">✓</span><span>You set your own prices. Payment is arranged directly with you, not through AT Fitness.</span></li>
+      </ul>
+      <span class="soon">Public trainer profiles and check-ins are coming soon.</span><br>
+      <a class="btn" href="https://aroszeligacpt-cyber.github.io/training-tracker/">Open the app</a>
+    </div>
+    <div class="tbox">
+      <span class="lab">Example profile</span>
+      <div class="in"><img src="assets/trainer_card_phone.png" alt="Example trainer profile in AT Fitness"></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2 class="an">Simple <em>pricing</em></h2>
+    <p class="sub">No card needed to open the app.</p>
+    <div class="price">
+      <div class="card hl">
+        <h3>Members</h3>
+        <div class="big an">Free to start</div>
+        <p>Training, diet plans, habit tracking, scanner, Her mode and Community.</p>
+      </div>
+      <div class="card">
+        <h3>Trainers</h3>
+        <div class="big an">Free to start</div>
+        <p>Build your profile and invite clients. You set your own prices.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fin">
+  <div class="wrap">
+    <h2 class="an">Ready when <em>you are</em></h2>
+    <a class="btn" href="https://aroszeligacpt-cyber.github.io/training-tracker/">Open the app</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><strong>AT Fitness</strong> · atfitnessapp.com</p>
+      <p>AT Fitness is for general fitness and nutrition. It is not medical advice and does not diagnose or treat any condition. If you have symptoms, see your GP.</p>
+    </div>
+    <div>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var S={w:{img:'assets/phone-workout.png',cap:'Workout generator',alt:'Workout generator screen in AT Fitness: Create your training plan'},
+         d:{img:'assets/phone-diet.png',cap:'Diet generator',alt:'Diet generator screen in AT Fitness'},
+         h:{img:'assets/phone-her.png',cap:'Her',alt:'Her mode screen in AT Fitness'}};
+  var order=['w','d','h'];
+  var main=document.getElementById('mainimg'),cap=document.getElementById('maincap');
+  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+  var fl={a:document.querySelector('.float.a'),b:document.querySelector('.float.b')};
+  function show(k){
+    var o=order.filter(function(x){return x!==k});
+    main.src=S[k].img;main.alt=S[k].alt;cap.textContent=S[k].cap;
+    tabs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-k')===k)});
+    [['a',o[0]],['b',o[1]]].forEach(function(p){
+      var el=fl[p[0]];el.setAttribute('data-k',p[1]);
+      el.querySelector('img').src=S[p[1]].img;el.querySelector('img').alt=S[p[1]].alt;
+      el.querySelector('.cap').textContent=S[p[1]].cap;
+      el.setAttribute('aria-label','Show '+S[p[1]].cap);
+    });
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-k'))})});
+  [fl.a,fl.b].forEach(function(el){el.addEventListener('click',function(){show(el.getAttribute('data-k'))})});
+  fl.a.setAttribute('data-k','d');fl.b.setAttribute('data-k','h');
+})();
+</script>
+</body>
+</html>
